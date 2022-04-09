@@ -24,13 +24,21 @@ The line which actually interfaces with firebase is the first, while the rest ju
 ```
 The first line essentially performs the same function as the old lines 1-4, while the second is equivalent to the rest.
 
+Here are some common `firebase` functions in the codebase:
+* `Collection`
+* `Doc`
+* `NewDoc`
+* `Set`
+* `Update`
+* `DataTo`
+
 # 3. Move tests
 Tests should be moved from the corresponding files (e.g. `db/program_test.go` to `handler/program_test.go`). As we are moving tests to using a mock DB, the line `d := db.OpenMock()` should be included at the start of each test. Additionally, the call to the function being tested will need a small adjustment:
 
-### OLD:
+OLD:
 `d.GetUser(c)`
 
-### NEW:
+NEW:
 ```
 handler.GetUser(&db.DBContext{
 			Context: c,
